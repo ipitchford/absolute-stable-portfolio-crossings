@@ -1,0 +1,6 @@
+case=low alpha=49/50 beta=3/5 angular cells=131072
+t=14750/1000 weights=1:1 CDF x 10^7 in [172392, 173557]
+t=14750/1000 weights=1:3 CDF x 10^7 in [170737, 171801]
+t=19000/1000 weights=1:1 CDF x 10^7 in [3073853, 3088886]
+t=19000/1000 weights=1:3 CDF x 10^7 in [3223590, 3238210]
+Full-cell MPFI enclosures verified both inequalities.

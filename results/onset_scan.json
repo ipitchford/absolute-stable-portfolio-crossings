@@ -1,0 +1,224 @@
+{
+ "note": "floating-point diagnostics, not certified",
+ "scans": [
+  {
+   "alpha": 0.9,
+   "beta": 0.3,
+   "balanced": [
+    0.6,
+    0.4
+   ],
+   "uneven": [
+    0.8,
+    0.2
+   ],
+   "m": 1.8941,
+   "max_difference": -0.01098,
+   "at": 0.568,
+   "reversal_observed": false,
+   "reversal_window": null
+  },
+  {
+   "alpha": 0.95,
+   "beta": 0.3,
+   "balanced": [
+    0.6,
+    0.4
+   ],
+   "uneven": [
+    0.8,
+    0.2
+   ],
+   "m": 3.8119,
+   "max_difference": -0.007067,
+   "at": 6.099,
+   "reversal_observed": false,
+   "reversal_window": null
+  },
+  {
+   "alpha": 0.98,
+   "beta": 0.3,
+   "balanced": [
+    0.6,
+    0.4
+   ],
+   "uneven": [
+    0.8,
+    0.2
+   ],
+   "m": 9.5462,
+   "max_difference": -0.002003,
+   "at": 7.756,
+   "reversal_observed": false,
+   "reversal_window": null
+  },
+  {
+   "alpha": 0.985,
+   "beta": 0.3,
+   "balanced": [
+    0.6,
+    0.4
+   ],
+   "uneven": [
+    0.8,
+    0.2
+   ],
+   "m": 12.73,
+   "max_difference": -0.0005992,
+   "at": 10.343,
+   "reversal_observed": false,
+   "reversal_window": null
+  },
+  {
+   "alpha": 0.99,
+   "beta": 0.3,
+   "balanced": [
+    0.6,
+    0.4
+   ],
+   "uneven": [
+    0.8,
+    0.2
+   ],
+   "m": 19.097,
+   "max_difference": 0.000396,
+   "at": 15.516,
+   "reversal_observed": true,
+   "reversal_window": [
+    15.04,
+    16.23
+   ]
+  },
+  {
+   "alpha": 0.9,
+   "beta": 0.6,
+   "balanced": [
+    0.5,
+    0.5
+   ],
+   "uneven": [
+    0.25,
+    0.75
+   ],
+   "m": 3.7883,
+   "max_difference": -0.003034,
+   "at": 1.136,
+   "reversal_observed": false,
+   "reversal_window": null
+  },
+  {
+   "alpha": 0.97,
+   "beta": 0.6,
+   "balanced": [
+    0.5,
+    0.5
+   ],
+   "uneven": [
+    0.25,
+    0.75
+   ],
+   "m": 12.723,
+   "max_difference": -0.0003908,
+   "at": 9.86,
+   "reversal_observed": false,
+   "reversal_window": null
+  },
+  {
+   "alpha": 0.98,
+   "beta": 0.6,
+   "balanced": [
+    0.5,
+    0.5
+   ],
+   "uneven": [
+    0.25,
+    0.75
+   ],
+   "m": 19.0923,
+   "max_difference": 0.0001697,
+   "at": 14.797,
+   "reversal_observed": true,
+   "reversal_window": [
+    14.32,
+    15.75
+   ]
+  },
+  {
+   "alpha": 0.9,
+   "beta": 0.9,
+   "balanced": [
+    0.5,
+    0.5
+   ],
+   "uneven": [
+    0.25,
+    0.75
+   ],
+   "m": 5.6824,
+   "max_difference": -0.0004854,
+   "at": 1.705,
+   "reversal_observed": false,
+   "reversal_window": null
+  },
+  {
+   "alpha": 0.97,
+   "beta": 0.9,
+   "balanced": [
+    0.5,
+    0.5
+   ],
+   "uneven": [
+    0.25,
+    0.75
+   ],
+   "m": 19.0845,
+   "max_difference": -8.205e-06,
+   "at": 14.79,
+   "reversal_observed": false,
+   "reversal_window": null
+  },
+  {
+   "alpha": 0.98,
+   "beta": 0.9,
+   "balanced": [
+    0.5,
+    0.5
+   ],
+   "uneven": [
+    0.25,
+    0.75
+   ],
+   "m": 28.6385,
+   "max_difference": 6.302e-05,
+   "at": 22.195,
+   "reversal_observed": true,
+   "reversal_window": [
+    21.12,
+    23.98
+   ]
+  }
+ ],
+ "normalised_gaps": [
+  {
+   "alpha": 0.99,
+   "lower_gap": 0.0356,
+   "upper_gap": 0.0721,
+   "lower_limit": 0.1122,
+   "upper_limit": 0.0245
+  },
+  {
+   "alpha": 0.995,
+   "lower_gap": 0.0745,
+   "upper_gap": 0.0497,
+   "lower_limit": 0.1122,
+   "upper_limit": 0.0245
+  },
+  {
+   "alpha": 0.998,
+   "lower_gap": 0.0987,
+   "upper_gap": 0.0344,
+   "lower_limit": 0.1122,
+   "upper_limit": 0.0245
+  }
+ ]
+}

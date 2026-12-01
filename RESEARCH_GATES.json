@@ -1,0 +1,300 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 1 December 2026 for 0.1.0-candidate from the dated searches of the internal AI-assisted review and source retrieval (25 November 2026), refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1, 2 and 7). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "For 0 < s < 1 and strictly positive weights, exact limits as alpha -> 1 of pi m^alpha P{T_w <= m(1-u)} and pi m^alpha P{T_w > m(1+u)}",
+   "unit": "statement",
+   "paperLocation": "Theorem 2.1, Section 3",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar works citing arXiv:2505.01739 (Chen, Hu, Shneer and Zou); texts of arXiv:2507.16265, 2511.00764, 2609.25452, 2603.07842, 2606.22884 and 2611.27485; arXiv API phrase searches; the Evidence Press corpus",
+     "query": "works citing arXiv:2505.01739; absolute OR folded stable AND \"stochastic dominance\"; \"infinite-mean\" AND diversification AND stable; \"inverted concave\" OR \"inverted concavity\"; weighted sums AND \"usual stochastic order\" AND stable"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen-Hu-Shneer-Zou (JAP journal text and arXiv versions), Simon arXiv:1002.3813 v1 and v3, Devroye-James (author version), Ibragimov 2005 working paper (Yale ICF 05-10), Chen-Hu-Wang-Zou (arXiv), Chen-Shneer (arXiv)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats sums of absolute stable variables"
+    }
+   ],
+   "closestPriorWork": "Chen-Hu-Shneer-Zou (conjecture and simulations; no tail limits)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no treatment of folded stable sums near index one found in the searches"
+  },
+  {
+   "claim": "Disproof of the Chen-Hu-Shneer-Zou conjecture: for a strictly more balanced than b and 0 < |beta| < 1, F_a - F_b changes sign at least twice for alpha close to one",
+   "unit": "statement",
+   "paperLocation": "Corollary 2.2, Section 4",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar works citing arXiv:2505.01739 (Chen, Hu, Shneer and Zou); texts of arXiv:2507.16265, 2511.00764, 2609.25452, 2603.07842, 2606.22884 and 2611.27485; arXiv API phrase searches; the Evidence Press corpus",
+     "query": "works citing arXiv:2505.01739; absolute OR folded stable AND \"stochastic dominance\"; \"infinite-mean\" AND diversification AND stable; \"inverted concave\" OR \"inverted concavity\"; weighted sums AND \"usual stochastic order\" AND stable"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen-Hu-Shneer-Zou (JAP journal text and arXiv versions), Simon arXiv:1002.3813 v1 and v3, Devroye-James (author version), Ibragimov 2005 working paper (Yale ICF 05-10), Chen-Hu-Wang-Zou (arXiv), Chen-Shneer (arXiv)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats sums of absolute stable variables"
+    }
+   ],
+   "closestPriorWork": "Chen-Hu-Shneer-Zou (the conjecture)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no prior or concurrent disproof found in the citing works or arXiv searches"
+  },
+  {
+   "claim": "Single-risk comparison |X_1| <=st sum w_i |X_i| for all alpha < 1, |beta| <= 1; (SD) for |beta| = 1",
+   "unit": "statement",
+   "paperLocation": "Proposition 2.3",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar works citing arXiv:2505.01739 (Chen, Hu, Shneer and Zou); texts of arXiv:2507.16265, 2511.00764, 2609.25452, 2603.07842, 2606.22884 and 2611.27485; arXiv API phrase searches; the Evidence Press corpus",
+     "query": "works citing arXiv:2505.01739; absolute OR folded stable AND \"stochastic dominance\"; \"infinite-mean\" AND diversification AND stable; \"inverted concave\" OR \"inverted concavity\"; weighted sums AND \"usual stochastic order\" AND stable"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen-Hu-Shneer-Zou (JAP journal text and arXiv versions), Simon arXiv:1002.3813 v1 and v3, Devroye-James (author version), Ibragimov 2005 working paper (Yale ICF 05-10), Chen-Hu-Wang-Zou (arXiv), Chen-Shneer (arXiv)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats sums of absolute stable variables"
+    }
+   ],
+   "closestPriorWork": "Ibragimov (symmetric stable portfolios, value at risk); Chen-Hu-Shneer-Zou Theorem 5(ii)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "presented as elementary, in the spirit of Ibragimov; |beta| = 1 credited to Chen et al."
+  },
+  {
+   "claim": "At least 2J crossings with 2J risks",
+   "unit": "statement",
+   "paperLocation": "Proposition 2.4",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar works citing arXiv:2505.01739 (Chen, Hu, Shneer and Zou); texts of arXiv:2507.16265, 2511.00764, 2609.25452, 2603.07842, 2606.22884 and 2611.27485; arXiv API phrase searches; the Evidence Press corpus",
+     "query": "works citing arXiv:2505.01739; absolute OR folded stable AND \"stochastic dominance\"; \"infinite-mean\" AND diversification AND stable; \"inverted concave\" OR \"inverted concavity\"; weighted sums AND \"usual stochastic order\" AND stable"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen-Hu-Shneer-Zou (JAP journal text and arXiv versions), Simon arXiv:1002.3813 v1 and v3, Devroye-James (author version), Ibragimov 2005 working paper (Yale ICF 05-10), Chen-Hu-Wang-Zou (arXiv), Chen-Shneer (arXiv)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats sums of absolute stable variables"
+    }
+   ],
+   "closestPriorWork": "none found",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "exact block identities checked for J <= 12"
+  },
+  {
+   "claim": "Inverted concavity of |X_{alpha,phi}| exactly for phi <= Phi(alpha), Phi in [pi/6, pi/2], nonincreasing, limit pi/6; phase picture for (SD) including the symmetric case, alpha <= alpha_* and |beta| = 1",
+   "unit": "statement",
+   "paperLocation": "Theorem 2.5, Corollary 2.6, Figure 1",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar works citing arXiv:2505.01739 (Chen, Hu, Shneer and Zou); texts of arXiv:2507.16265, 2511.00764, 2609.25452, 2603.07842, 2606.22884 and 2611.27485; arXiv API phrase searches; the Evidence Press corpus",
+     "query": "works citing arXiv:2505.01739; absolute OR folded stable AND \"stochastic dominance\"; \"infinite-mean\" AND diversification AND stable; \"inverted concave\" OR \"inverted concavity\"; weighted sums AND \"usual stochastic order\" AND stable"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen-Hu-Shneer-Zou (JAP journal text and arXiv versions), Simon arXiv:1002.3813 v1 and v3, Devroye-James (author version), Ibragimov 2005 working paper (Yale ICF 05-10), Chen-Hu-Wang-Zou (arXiv), Chen-Shneer (arXiv)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats sums of absolute stable variables"
+    }
+   ],
+   "closestPriorWork": "Chen-Hu-Shneer-Zou (criterion; absolute Cauchy case; question in Section 5); Simon (positive-stable threshold); Devroye-James (product representation)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the angular region, its monotonicity and the limit pi/6 are new within the searches; the threshold alpha_* is Simon's"
+  },
+  {
+   "claim": "Certified crossings at alpha = 0.99, beta = 0.3 (Chen et al. allocations) and alpha = 0.98, beta = 0.6",
+   "unit": "statement",
+   "paperLocation": "Section 6, Table 2",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar works citing arXiv:2505.01739 (Chen, Hu, Shneer and Zou); texts of arXiv:2507.16265, 2511.00764, 2609.25452, 2603.07842, 2606.22884 and 2611.27485; arXiv API phrase searches; the Evidence Press corpus",
+     "query": "works citing arXiv:2505.01739; absolute OR folded stable AND \"stochastic dominance\"; \"infinite-mean\" AND diversification AND stable; \"inverted concave\" OR \"inverted concavity\"; weighted sums AND \"usual stochastic order\" AND stable"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen-Hu-Shneer-Zou (JAP journal text and arXiv versions), Simon arXiv:1002.3813 v1 and v3, Devroye-James (author version), Ibragimov 2005 working paper (Yale ICF 05-10), Chen-Hu-Wang-Zou (arXiv), Chen-Shneer (arXiv)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats sums of absolute stable variables"
+    }
+   ],
+   "closestPriorWork": "Chen-Hu-Shneer-Zou simulations at alpha = 0.1 and 0.9 (no reversal seen)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "deterministic interval enclosures by two programs"
+  },
+  {
+   "claim": "Method: one-large-jump computation of the tail limits on the scale m, with the absolute value folding a large negative jump into a moderate loss; concavity of the limits in each weight decides the comparison",
+   "unit": "method",
+   "paperLocation": "Sections 3 and 4",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar works citing arXiv:2505.01739 (Chen, Hu, Shneer and Zou); texts of arXiv:2507.16265, 2511.00764, 2609.25452, 2603.07842, 2606.22884 and 2611.27485; arXiv API phrase searches; the Evidence Press corpus",
+     "query": "works citing arXiv:2505.01739; absolute OR folded stable AND \"stochastic dominance\"; \"infinite-mean\" AND diversification AND stable; \"inverted concave\" OR \"inverted concavity\"; weighted sums AND \"usual stochastic order\" AND stable"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen-Hu-Shneer-Zou (JAP journal text and arXiv versions), Simon arXiv:1002.3813 v1 and v3, Devroye-James (author version), Ibragimov 2005 working paper (Yale ICF 05-10), Chen-Hu-Wang-Zou (arXiv), Chen-Shneer (arXiv)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats sums of absolute stable variables"
+    }
+   ],
+   "closestPriorWork": "classical one-big-jump heuristics for heavy-tailed sums; Chen et al. majorisation arguments",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the ingredients are classical; their use to disprove the conjecture is new within the searches"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Chen, Y., Hu, T., Shneer, V. and Zou, Z., Stochastic dominance for linear combinations of infinite-mean risks, J. Appl. Probab. (2026) 1-18",
+   "usedFor": "conjecture; Definition 2 and Theorem 1 (inverted concavity); Theorem 5; Section 4 simulations; Section 5 questions; Appendix B representation",
+   "readWhat": "whole journal text (CC BY) and arXiv versions",
+   "evidenceLocator": "https://doi.org/10.1017/jpr.2026.10138",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Chen, Y., Hu, T., Wang, R. and Zou, Z., Diversification for infinite-mean Pareto models without risk aversion, Eur. J. Oper. Res. 323 (2025) 341-350",
+   "usedFor": "context (Pareto case)",
+   "readWhat": "arXiv version",
+   "evidenceLocator": "https://doi.org/10.1016/j.ejor.2025.01.039",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Chen, Y. and Shneer, S., Risk aggregation and stochastic dominance for a class of heavy-tailed distributions, ASTIN Bull. 56 (2026) 206-219",
+   "usedFor": "context",
+   "readWhat": "arXiv version",
+   "evidenceLocator": "https://doi.org/10.1017/asb.2025.10053",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Devroye, L. and James, L., On simulation and properties of the stable law, Stat. Methods Appl. 23 (2014) 307-343",
+   "usedFor": "product (decoupling) representation",
+   "readWhat": "author version, section on the strictly stable law with alpha < 1",
+   "evidenceLocator": "https://doi.org/10.1007/s10260-014-0260-0",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Ibragimov, R., Portfolio diversification and value at risk under thick-tailedness, Quant. Finance 9 (2009) 565-580; read in the 2005 working-paper version (Yale ICF 05-10)",
+   "usedFor": "earlier reversal for symmetric stable portfolios; cited only for what the working paper states",
+   "readWhat": "working paper, Theorems 4.1-4.4 and remarks",
+   "evidenceLocator": "https://doi.org/10.1080/14697680802629384",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Simon, T., On the unimodality of power transformations of positive stable densities, Math. Nachr. 285 (2012) 497-506; arXiv:1002.3813 v1 and v3",
+   "usedFor": "threshold alpha_* and its bounds",
+   "readWhat": "arXiv v1 and v3 (Theorem part (c), Remark 4)",
+   "evidenceLocator": "https://doi.org/10.1002/mana.201000062",
+   "date": "2026-11-25"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Failure proved only for alpha in an unspecified neighbourhood of one",
+   "closingQuestion": "Is there an explicit alpha-range?",
+   "triedOrSearched": "a second-order term in Theorem 2.1 was attempted in the revision round and judged beyond it",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open problem in Section 7",
+   "whyNotClosedNow": "open problem in Section 7"
+  },
+  {
+   "limitation": "Index one with skewness",
+   "closingQuestion": "Does (SD) hold at alpha = 1, beta != 0?",
+   "triedOrSearched": "heuristic tail expansion suggests no inverted concavity; not claimed",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open problem in Section 7",
+   "whyNotClosedNow": "open problem in Section 7"
+  },
+  {
+   "limitation": "Exact value of alpha_*",
+   "closingQuestion": "Can the bracket 0.6884 < alpha_* < 3/4 be sharpened with a certificate?",
+   "triedOrSearched": "a floating-point estimate exists but is not certified and not used",
+   "estimatedCost": "days",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated as open in Section 7",
+   "whyNotClosedNow": "stated as open in Section 7"
+  },
+  {
+   "limitation": "Two risks",
+   "closingQuestion": "Can two risks give more than two crossings?",
+   "triedOrSearched": "not attempted",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open problem in Section 7",
+   "whyNotClosedNow": "open problem in Section 7"
+  },
+  {
+   "limitation": "Onset of the reversal",
+   "closingQuestion": "Where exactly does the reversal begin?",
+   "triedOrSearched": "floating-point scans (Table 3), not certified",
+   "estimatedCost": "days",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "scans reported as diagnostics only",
+   "whyNotClosedNow": "scans reported as diagnostics only"
+  },
+  {
+   "limitation": "Ibragimov journal text closed access",
+   "closingQuestion": "Does the 2009 journal text differ from what is cited?",
+   "triedOrSearched": "the 2005 working paper was read; the citation is limited to what it states",
+   "estimatedCost": "library access",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Scripts must fail under python -O",
+   "closingQuestion": "Do the checks survive optimisation?",
+   "triedOrSearched": "explicit SystemExit checks; low-case lower threshold moved to 16 exits 1 under -O",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Cross-platform comparison of outputs",
+   "closingQuestion": "Can CI on Linux confirm the certified outputs?",
+   "triedOrSearched": "integer outputs compared exactly with environment fields excluded; phase_figure.log to 1e-9 (ci/compare_results.py)",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature search of limited scope",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "Semantic Scholar citing works, arXiv searches; all cited works read",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only within the searches",
+   "whyNotClosedNow": "priority claimed only within the searches"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review and the lead",
+  "date": "2026-11-25",
+  "proposals": [
+   "state where the conjectured order holds (phase picture)",
+   "certify a second crossing closer to the boundary",
+   "measure the onset of the reversal and the convergence rate",
+   "give an explicit alpha-range for the failure",
+   "settle index one with skewness"
+  ],
+  "actions": [
+   "done: Corollary 2.6 and Figure 1",
+   "done: alpha = 0.98, beta = 0.6 by both programs",
+   "done: Tables 1 and 3, labelled not certified",
+   "not done: open problem in Section 7",
+   "not done: open problem in Section 7"
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+Release replay environment (1 December 2026, macOS arm64 host)
+Interpreter (printed inside the run, not assumed): `uv run --python 3.12 --with numpy==2.3.5 --with mpmath==1.3.0`
+resolved to CPython 3.12.11 with NumPy 2.3.5 and mpmath 1.3.0. (The lead's earlier regeneration of the shipped
+outputs on 25 November 2026 ran under CPython 3.14.7, which the uv shim selected despite --python 3.12; the
+outputs were identical.) Matplotlib 3.10.8 for the figure scripts. C++: Apple clang with Homebrew MPFI 1.5, MPFR 4
+and GMP. Working directory: the package root. Flags: python3 -I -B -O for the certificate scripts; -E -s -B for the
+figure scripts (they import a sibling module).
+Run time: about 5 s (chen) and 10 s (low) for finite_witness.py, 2 s and 4 s for mpfi_check, under 1 s for
+check_crossing_blocks.py, one CPU. No random numbers anywhere.
+GitHub CI: ubuntu-latest, actions/setup-python 3.12, NumPy 2.3.5, mpmath 1.3.0, Matplotlib 3.10.8 from pip, MPFI,
+MPFR and GMP from apt. One job: manifest; both finite_witness cases and check_crossing_blocks under -O in a fresh copy;
+mpfi_check compiled and run for both cases; crossing_figure and phase_figure; output comparison; negative control;
+working tree unchanged. onset_scan.py (20-40 min, floating point) is kept off CI.
+Comparison policy (ci/compare_results.py):
+- Interpreter, platform and package-version fields are excluded from every comparison (a top-level "environment"
+  JSON field, and text lines beginning "python", "platform", "interpreter" or "environment"). The shipped outputs
+  contain no such field; the rule makes explicit that macOS Python 3.12.11/3.14.7 and Linux Python 3.12.x outputs
+  are compared on mathematical content only.
+- witness-chen/low.json and .log, blocks.json and .log, mpfi-chen/low.log, crossing-grid.tsv: integer and rational
+  arithmetic with outward rounding; must match exactly.
+- phase_figure.log: one ten-digit floating-point root; decimals must agree to 1e-9 (math.isclose, rel_tol = abs_tol =
+  1e-9), all other text exactly.
+- figures/*.pdf and *.png: not compared (font and renderer bytes vary); the shipped figures are the approved ones.
+- onset_scan.json: not rerun in CI. Declared tolerance if replayed elsewhere: reported values agree to 3-4
+  significant figures; quadrature error about 1e-6 absolute in CDF values; the reversal flag uses a 1e-5 margin; the
+  borderline row (alpha 0.97, beta 0.9, largest difference -8.2e-6) may flip sign under a different libm.
+On the release host every compared output was byte-identical to the shipped file.

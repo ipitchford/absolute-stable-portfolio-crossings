@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  replay:
+    name: Manifest; certificates under python -O and MPFI; output comparison (environment fields excluded); negative control
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Install MPFI and pinned packages
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libmpfi-dev libmpfr-dev libgmp-dev
+          python3 -m pip install numpy==2.3.5 mpmath==1.3.0 matplotlib==3.10.8
+      - name: Run the certified checks in a fresh copy and compare with the shipped outputs
+        run: |
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/results"; cp -R code "$D/"; cd "$D"
+          python3 -I -c 'import sys; print(sys.version)'
+          set -e
+          python3 -I -B -O code/finite_witness.py --case chen --output results/witness-chen.json > witness-chen.log
+          python3 -I -B -O code/finite_witness.py --case low --output results/witness-low.json > witness-low.log
+          python3 -I -B -O code/check_crossing_blocks.py --output results/blocks.json > blocks.log
+          c++ -O2 -std=c++17 code/mpfi_check.cpp -lmpfi -lmpfr -lgmp -o mpfi_check
+          ./mpfi_check chen > mpfi-chen.log
+          ./mpfi_check low > mpfi-low.log
+          python3 -E -s -B code/crossing_figure.py
+          python3 -E -s -B code/phase_figure.py > phase_figure.log
+          # Comparison policy (ENVIRONMENT.txt): interpreter, platform and package-version fields are never compared
+          # (the shipped outputs were produced on macOS; this runner is Linux with its own Python 3.12.x).
+          # Certified outputs are integer/rational arithmetic and must match exactly; phase_figure.log is a
+          # floating-point root and must agree to 1e-9. Figures (PDF/PNG) are not compared (font/renderer bytes).
+          C="python3 -I -B -O $GITHUB_WORKSPACE/ci/compare_results.py"; S="$GITHUB_WORKSPACE/results"
+          for f in witness-chen witness-low blocks; do $C results/$f.json $S/$f.json json; $C $f.log $S/$f.log text; done
+          $C mpfi-chen.log $S/mpfi-chen.log text
+          $C mpfi-low.log $S/mpfi-low.log text
+          $C results/crossing-grid.tsv $S/crossing-grid.tsv text
+          $C phase_figure.log $S/phase_figure.log text-tolerant
+      - name: Negative control (low-case lower threshold moved from 59/4 to 16 must fail under python -O)
+        run: |
+          N="$RUNNER_TEMP/neg"; mkdir -p "$N/results"; cp -R code "$N/"; cd "$N"
+          sed -i 's/low=Fraction(59, 4)/low=Fraction(16)/' code/finite_witness.py
+          if cmp -s code/finite_witness.py "$GITHUB_WORKSPACE/code/finite_witness.py"; then echo "corruption not applied"; exit 1; fi
+          if python3 -I -B -O code/finite_witness.py --case low --output results/neg.json > out.txt 2>&1; then echo "corrupted threshold not detected"; exit 1; fi
+          grep "CHECK FAILED: strict reversal at t=16" out.txt; echo "negative control detected"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"

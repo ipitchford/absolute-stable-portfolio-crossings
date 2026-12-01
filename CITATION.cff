@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "When does balancing a portfolio of absolute stable risks make it larger? A disproof near index one, and the regions where the order holds"
+abstract: "Unrefereed research candidate. Chen, Hu, Shneer and Zou conjectured that for independent absolute standard stable risks with index at most one, a more balanced allocation gives a stochastically larger total. For every skewness strictly between 0 and full and every pair of strictly positive, majorisation-ordered allocations that are not permutations of each other, the distribution functions cross at least twice once the index is close enough to one, so the conjecture fails; with 2J risks at least 2J crossings can be forced; interval certificates prove crossings at index 0.99 and 0.98. The order holds for symmetric shocks at every index below one, for skewness angle at most pi/6, for every skewness when the index is at most alpha_* (0.688 < alpha_* < 3/4), and for one-sided shocks."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24729341"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24729341"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24729340"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/absolute-stable-portfolio-crossings"
+url: "https://evidencepress.org/releases/absolute-stable-portfolio-crossings/"
+license: CC0-1.0
+keywords:
+  - stable distributions
+  - stochastic dominance
+  - diversification
+  - infinite-mean risks
+  - inverted concavity
+preferred-citation:
+  type: article
+  title: "When does balancing a portfolio of absolute stable risks make it larger? A disproof near index one, and the regions where the order holds"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24729341"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

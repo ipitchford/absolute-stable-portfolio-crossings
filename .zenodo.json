@@ -1,0 +1,73 @@
+{
+ "title": "When does balancing a portfolio of absolute stable risks make it larger? A disproof near index one, and the regions where the order holds",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Insurers and risk managers often split a fixed exposure across several independent risks. For ordinary risks, spreading the exposure evenly makes the total less risky. For risks so heavy-tailed that their average loss is infinite, spreading can make the total loss stochastically larger: the balanced portfolio is more likely to exceed any given loss level. Chen, Hu, Shneer and Zou (Journal of Applied Probability, 2026) conjectured that this diversification paradox also holds for the sizes (absolute values) of standard stable shocks with index &alpha; &le; 1, and supported the conjecture with simulations.</p><p><strong>Results.</strong> (1) The conjecture is false near index one: for every skewness 0 &lt; |&beta;| &lt; 1 and every pair of strictly positive, majorisation-ordered allocations that are not permutations of each other, the two distribution functions cross at least twice once &alpha; &lt; 1 is close enough to one, so neither portfolio dominates. The exact limiting tail probabilities are rational functions of the weights; the reversal comes from a single large negative shock that the absolute value folds back into a moderate loss. (2) With 2J risks, at least 2J crossings can be forced. (3) Deterministic interval enclosures (two independent programs) certify crossings at &alpha; = 0.99, &beta; = 0.3 with the allocations Chen et al. simulated, and at &alpha; = 0.98, &beta; = 0.6. (4) The conjectured order does hold for symmetric shocks at every &alpha; &lt; 1, whenever the skewness angle is at most &pi;/6, for every skewness when &alpha; &le; &alpha;<sub>*</sub> with 0.688 &lt; &alpha;<sub>*</sub> &lt; 3/4 (using a criterion of Simon), and for one-sided shocks. The inverted-concavity region is monotone and its boundary angle tends to &pi;/6 as &alpha; approaches one.</p><p><strong>Limits.</strong> The failure appears only very close to index one and the certified probability gaps are small (at least 0.00025 and 0.00009). The case &alpha; = 1 with skewness, the exact boundary between the regions, and the exact value of &alpha;<sub>*</sub> remain open. Floating-point onset scans are diagnostics, not certificates.</p><p><strong>Contents.</strong> The paper (LaTeX source and PDF), two figures, the certificate programs (finite_witness.py with mpmath intervals; mpfi_check.cpp with MPFI), an exact rational check (check_crossing_blocks.py), figure scripts, a floating-point onset scan, their outputs and logs, certificate.md, the bibliography, a machine-readable index, a research-gate record, a prior-art record, a review summary, a replay receipt and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs with deterministic interval certificates. Internal AI-assisted review only: a Claude review panel in five roles, one revision round with extensions, a re-review and a proof audit of the new and rewritten proofs; clean replays. No Astra/Codex review took place. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-01",
+ "keywords": [
+  "stable distributions",
+  "stochastic dominance",
+  "diversification",
+  "infinite-mean risks",
+  "majorisation",
+  "inverted concavity",
+  "interval arithmetic",
+  "actuarial science"
+ ],
+ "notes": "Code (code/*.py, code/*.cpp, ci/*.py and the CI workflow) is MIT; prose, manuscript, figures, data, results and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/absolute-stable-portfolio-crossings/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/absolute-stable-portfolio-crossings/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1017/jpr.2026.10138",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.ejor.2025.01.039",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/asb.2025.10053",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s10260-014-0260-0",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1080/14697680802629384",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1002/mana.201000062",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:1002.3813",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}

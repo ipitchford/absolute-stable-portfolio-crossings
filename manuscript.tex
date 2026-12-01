@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[margin=28mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\setlist{nosep}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\IC}{\mathcal{H}}
+\title{When does balancing a portfolio of absolute stable risks make it larger?\\[4pt]
+\large A disproof near index one, and the regions where the order holds}
+\author{Anonymous}
+\date{November 2026\\ DOI \href{https://doi.org/10.5281/zenodo.24729341}{10.5281/zenodo.24729341}}
+\hypersetup{pdftitle={When does balancing a portfolio of absolute stable risks make it larger?},pdfauthor={Anonymous}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For infinite-mean risks, spreading a fixed exposure more evenly can make the total loss stochastically \emph{larger}. Chen, Hu, Shneer and Zou (J.\ Appl.\ Probab., 2026) conjectured that this holds for the absolute values of independent standard stable variables with index $\alpha\le1$: if a weight vector $a$ is more balanced than $b$ in the majorisation order, then $\sum_ia_i|X_i|$ should dominate $\sum_ib_i|X_i|$ in the usual stochastic order. We show that the conjecture is false for $\alpha<1$ close to one. For every fixed skewness $0<|\beta|<1$ and every pair of strictly positive weight vectors $a\prec b$ that are not permutations of each other, the two distribution functions cross at least twice once $\alpha$ is close enough to one. We compute the exact limiting tail probabilities that drive this: a single large negative jump, folded back by the absolute value, produces the reversal. The number of crossings is unbounded as the number of risks grows. Deterministic interval enclosures certify crossings at $\alpha=0.99$ (with the weights Chen et al.\ simulated) and at $\alpha=0.98$. On the positive side, the conjectured order does hold in a large part of the parameter space. Using a product representation of stable laws we show that the sufficient condition of Chen et al., inverted concavity, holds for all $\alpha<1$ when the skewness angle is at most $\pi/6$; in particular the conjecture is true in the symmetric case. The inverted-concavity region is monotone in the index and the angle, and its boundary angle tends to exactly $\pi/6$ as $\alpha\uparrow1$. With a criterion of Simon, the order holds for every skewness when $\alpha\le\alpha_*$, where $0.688<\alpha_*<3/4$.
+\end{abstract}
+
+\section{Introduction}
+This section explains the question, why it matters, what was known, and what this paper adds.
+
+\paragraph{The question.}
+Take $n$ independent, identically distributed losses and a fixed total exposure that can be split among them with nonnegative weights summing to one. Write $a\prec b$ (``$a$ is majorised by $b$'') when $a$ is the more balanced allocation: the sum of the $k$ largest entries of $a$ is at most that of $b$ for every $k$, with equal totals. For light-tailed losses, balancing reduces risk: the weighted sum becomes less dispersed. When the losses have an infinite mean the picture can flip. For positive stable losses of index $\alpha<1$ and for infinite-mean Pareto losses, the more balanced portfolio is \emph{stochastically larger}: $\Pp(\sum_ia_iX_i>x)\ge\Pp(\sum_ib_iX_i>x)$ for every $x$ \cite{pareto,chen}; Ibragimov \cite{ibragimov} showed the corresponding reversal of the diversification rule for value at risk of symmetric stable portfolios with infinite mean. This ``diversification paradox'' matters for insurance and operational risk, where loss models with infinite mean are used in practice, and it is the subject of a growing literature \cite{pareto,astin,chen}.
+
+Chen, Hu, Shneer and Zou \cite{chen} gave a general sufficient condition, \emph{inverted concavity}, for this order, and showed that the absolute value of a standard Cauchy variable satisfies it. They then conjectured (after their Theorem~5, and again in their Section~5) that the absolute values of standard stable variables with index $\alpha\le1$ always satisfy the order, and supported this with simulations at $\alpha=0.1$ and $\alpha=0.9$. They also asked whether absolute stable and positive stable laws are inverted concave. Absolute values arise whenever a signed shock enters only through its size, for example an absolute deviation or tracking error.
+
+\paragraph{What was known.}
+For signed stable variables the answer is classical: by strict stability, $\sum_iw_iX_i$ has the law of $(\sum_iw_i^\alpha)^{1/\alpha}X_1$ when $\alpha\ne1$, and Chen et al.\ \cite[Theorem~5]{chen} showed that the signed standard law satisfies the order exactly when $\alpha<1$ and $\beta=1$, or $\alpha=1$ and $\beta\ge0$. Ibragimov \cite{ibragimov} compared value at risk and tail probabilities of \emph{signed} portfolios $\sum_iw_iX_i$, and hence of their absolute values $|\sum_iw_iX_i|$, for symmetric stable risks across majorisation-ordered weights. For the folded sums $\sum_iw_i|X_i|$ of the conjecture, the only cases settled before this paper were the positive stable laws ($|\beta|=1$, where folding does nothing) and the absolute Cauchy law ($\alpha=1$, $\beta=0$) \cite{chen}. Whether positive stable laws are inverted concave was answered, in other language, by Simon \cite{Simon,Simon10}: the reciprocal of a positive stable variable has a decreasing density exactly when $\alpha$ is below a threshold $\alpha_*\in(2/3,3/4)$.
+
+\paragraph{What is new.}
+\begin{itemize}
+\item \emph{The conjecture fails near index one} (Theorem~\ref{thm:limits}, Corollary~\ref{cor:cross}). For every fixed $0<|\beta|<1$ and every strictly positive pair $a\prec b$ that are not permutations of each other, the distribution functions of the two portfolios cross at least twice for all $\alpha<1$ close enough to one. The limiting tail probabilities are explicit rational functions of the weights.
+\item \emph{Crossings are unbounded in dimension} (Proposition~\ref{prop:many}): with $2J$ risks one can force at least $2J$ crossings.
+\item \emph{Certified finite examples} (Section~\ref{sec:finite}): deterministic interval arithmetic proves a reversal at $\alpha=0.99$, $\beta=0.3$ with the weights of Chen et al.'s simulations, and at $\alpha=0.98$, $\beta=0.6$.
+\item \emph{Where the order holds} (Theorem~\ref{thm:IC}, Corollary~\ref{cor:phase}, Figure~\ref{fig:phase}). Absolute stable laws are inverted concave, and hence satisfy the conjectured order, whenever the skewness angle is at most $\pi/6$; this includes the symmetric case at every $\alpha<1$. The inverted-concavity region is monotone in both parameters and its boundary angle tends to $\pi/6$ as $\alpha\uparrow1$. Combined with Simon's criterion, the order holds for all skewness parameters when $\alpha\le\alpha_*$, and $\alpha_*\ge0.688$.
+\end{itemize}
+The disproof does not contradict the simulations of Chen et al.: the reversal is a near-boundary effect with small probability gaps, and floating-point scans (Section~\ref{sec:finite}) find no reversal at $\alpha=0.9$ for the pairs examined. The case $\alpha=1$ with $\beta\ne0$, which the conjecture also covers, remains open (Section~\ref{sec:scope}).
+
+\paragraph{Roadmap.}
+Section~\ref{sec:results} fixes notation and states all results. Section~\ref{sec:jump} proves the tail limits by a one-large-jump calculation. Section~\ref{sec:crossproofs} derives the crossings. Section~\ref{sec:ICproof} proves the inverted-concavity results. Section~\ref{sec:finite} describes the certified finite examples and numerical diagnostics, and Section~\ref{sec:scope} discusses scope and open problems.
+
+\section{Setting and results}\label{sec:results}
+This section fixes the stable law, the orders being compared, and states the results; proofs follow in later sections.
+
+\subsection{Notation}
+For real random variables $V,W$, the \emph{usual stochastic order} $V\le_{\st}W$ means $\Pp(V>x)\le\Pp(W>x)$ for every $x$. For nonnegative weight vectors $a,b\in\R^n$ with equal sums, $a\prec b$ is the majorisation order described above, and $a\prec_*b$ means $a\prec b$ and $a$ is not a permutation of $b$. As in \cite[Section~4]{chen}, the \emph{standard stable law} $S_\alpha(1,\beta,0)$ with $0<\alpha<1$ and $|\beta|\le1$ has characteristic function
+\begin{equation}
+ \E e^{itX}=\exp\{-|t|^\alpha[1-i\beta\sgn(t)\tan(\pi\alpha/2)]\}. \label{eq:s1}
+\end{equation}
+This location-zero convention matters: shifting a signed variable before taking its absolute value changes the law of the absolute value. All results below use exactly \eqref{eq:s1}. For independent copies $X_1,\dots,X_n$ and weights $w$ with $\sum_iw_i=1$ we write
+\[
+ T_w=\sum_{i=1}^n w_i|X_i|,\qquad F_w(x)=\Pp(T_w\le x).
+\]
+The conjecture of \cite{chen} is the property
+\begin{equation}
+ a\prec b\quad\Longrightarrow\quad T_b\le_{\st}T_a, \quad\text{that is,}\quad F_a(x)\le F_b(x)\ \text{for all }x. \label{eq:conj}
+\end{equation}
+Following \cite{chen} we call this property (SD). Reflection $X\mapsto-X$ changes $\beta$ to $-\beta$ and leaves $|X|$ unchanged, so we may take $\beta=s\in[0,1]$. Put
+\[
+ m=s\tan(\pi\alpha/2).
+\]
+As $\alpha\uparrow1$ with $s>0$ fixed, $m\to\infty$ and $m\sim 2s/[\pi(1-\alpha)]$; on the scale $m$, each $|X_i|$ concentrates near $m$.
+
+A nonnegative random variable $V$ with distribution function $F$ and essential infimum $0$ is \emph{inverted concave}, written $V\in\IC$, when $x\mapsto\Pp(V>1/x)=\Pp(1/V<x)$ is concave on $(0,\infty)$ \cite[Definition~2]{chen}. For continuous $V$ this says that $1/V$ has a nonincreasing density. Chen et al.\ proved that every $F\in\IC$ satisfies (SD) \cite[Theorem~1]{chen}.
+
+\subsection{The disproof near index one}
+The first result gives the exact size of the two tail probabilities that decide the comparison. The lower event is that the portfolio falls a fixed fraction $u$ below $m$; the upper event is that it exceeds $m$ by the same fraction.
+
+\begin{theorem}\label{thm:limits}
+Fix $0<s<1$ and strictly positive weights $w_1,\dots,w_n$ with $\sum_iw_i=1$. As $\alpha\uparrow1$, for every fixed $u>0$,
+\begin{align}
+ \pi m^\alpha\,\Pp\{T_w\le m(1-u)\}
+ &\longrightarrow (1-s)\sum_{i:\,w_i>u}
+       \left(\frac{w_i}{u}-\frac{w_i}{2w_i-u}\right),\label{eq:lower}\\
+ \pi m^\alpha\,\Pp\{T_w>m(1+u)\}
+ &\longrightarrow \frac{1+s}{u}+(1-s)\sum_i\frac{w_i}{2w_i+u}.
+ \label{eq:upper}
+\end{align}
+\end{theorem}
+
+The lower-tail limit comes from one large \emph{negative} jump: it pulls one coordinate from near $m$ to near $-m$, and folding sends it back to a moderate positive value. The heavier that coordinate's weight, the longer the range of jump sizes that lands the portfolio below $m(1-u)$. This is the mechanism of the reversal. Both limits are strictly concave functions of each weight on $(u,1]$, which gives the following comparison.
+
+\begin{corollary}\label{cor:cross}
+Let $a\prec_*b$ have strictly positive entries, let $0<s<1$ and $0<u<\min_i\min(a_i,b_i)$. For all $\alpha<1$ sufficiently close to one,
+\begin{align*}
+ F_a(m(1-u))&>F_b(m(1-u)),\\
+ F_a(m(1+u))&<F_b(m(1+u)),
+\end{align*}
+and, for each such $\alpha$, $F_a(x)<F_b(x)$ for all sufficiently small $x>0$. Hence $F_a-F_b$ takes the signs $-,+,-$ at three increasing arguments and vanishes at least twice in between. In particular (SD) fails, and neither portfolio dominates the other in the usual stochastic order.
+\end{corollary}
+
+For example, take $a=(1/2,1/2)$, $b=(1/4,3/4)$ and $u=1/5$. The sums in \eqref{eq:lower} are $15/4$ and $140/39$, and the weight-dependent sums in \eqref{eq:upper} are $5/6$ and $95/119$. The limiting margins, in units of $(1-s)/(\pi m^\alpha)$, are therefore $25/156$ in the lower tail and $25/714$ in the upper tail. Since $m^\alpha\sim 2s/[\pi(1-\alpha)]$, both probability gaps shrink linearly in $1-\alpha$; Remark~\ref{rem:rate} shows that convergence to these limits is slow.
+
+The failure is specific to comparing two diversified portfolios. Comparison with a single risk survives, by an elementary argument in the spirit of \cite{ibragimov}.
+
+\begin{proposition}\label{prop:single}
+For every $0<\alpha<1$, every $|\beta|\le1$ and every weight vector $w$ with $\sum_iw_i=1$,
+\begin{equation}
+ |X_1|\ \le_{\st}\ \Big(\sum_i w_i^\alpha\Big)^{1/\alpha}|X_1|
+ \ \stackrel{d}{=}\ \Big|\sum_i w_i X_i\Big|
+ \ \le\ \sum_i w_i|X_i|.\label{eq:triangle}
+\end{equation}
+If $|\beta|=1$ then $|X_i|$ is positive stable and (SD) holds.
+\end{proposition}
+
+\begin{proof}
+For $\alpha<1$, $\sum_iw_i^\alpha\ge1$, which gives the first comparison. The equality in law is strict stability of \eqref{eq:s1} for $\alpha\ne1$, and the last step is the triangle inequality. If $\beta=1$ then $X_i>0$ almost surely, and if $\beta=-1$ then $-X_i$ has the law $S_\alpha(1,1,0)$; either way $T_w\stackrel d=(\sum_iw_i^\alpha)^{1/\alpha}|X_1|$, and $w\mapsto\sum_iw_i^\alpha$ is Schur-concave, so $a\prec b$ gives $T_b\le_{\st}T_a$. This is \cite[Theorem~5(ii)]{chen} after folding.
+\end{proof}
+
+The number of crossings is not bounded by any constant once the number of risks may grow.
+
+\begin{proposition}\label{prop:many}
+Fix $0<s<1$ and an integer $J\ge1$. There are strictly positive weight vectors $a\prec_*b$ of length $2J$ such that, for all $\alpha<1$ sufficiently close to one, $F_a-F_b$ changes sign at least $2J$ times.
+\end{proposition}
+
+\subsection{Where the conjectured order holds}
+The second group of results maps the sufficient condition of Chen et al. It is convenient to measure skewness by an angle $\phi\in[0,\pi/2]$ defined by
+\begin{equation}
+ s=\frac{\tan(\alpha\phi)}{\tan(\pi\alpha/2)}.\label{eq:angle}
+\end{equation}
+The angle determines the positivity probability, $\Pp(X>0)=1/2+\phi/\pi$, and $2\phi/\pi$ is Zolotarev's asymmetry parameter; $\phi=0$ is the symmetric law and $\phi=\pi/2$ the positive stable law. Write $X_{\alpha,\phi}$ for a variable with characteristic function $\exp\{-|t|^\alpha e^{-i\alpha\phi\sgn t}\}$; this is $S_\alpha(1,s,0)$ up to a positive scale factor, which does not affect inverted concavity or (SD).
+
+\begin{theorem}\label{thm:IC}
+For each $0<\alpha<1$ there is an angle $\Phi(\alpha)\in[\pi/6,\pi/2]$ such that $|X_{\alpha,\phi}|$ is inverted concave exactly when $0\le\phi\le\Phi(\alpha)$. The boundary $\Phi$ is nonincreasing in $\alpha$, and
+\begin{equation}
+ \lim_{\alpha\uparrow1}\Phi(\alpha)=\pi/6.\label{eq:philim}
+\end{equation}
+In the skewness coordinate the boundary $s_\IC(\alpha)=\tan(\alpha\Phi(\alpha))/\tan(\pi\alpha/2)$ satisfies $s_\IC(\alpha)\sim \pi(1-\alpha)/(2\sqrt{3})$ as $\alpha\uparrow1$.
+\end{theorem}
+
+Let $Z_\alpha$ denote a positive stable variable with $\E e^{-\lambda Z_\alpha}=e^{-\lambda^\alpha}$. By Simon's theorem \cite[Theorem, part (c) with $r=-1$]{Simon}, there is a threshold $\alpha_*\in[1/2,1)$ such that $1/Z_\alpha$ has a nonincreasing density exactly when $\alpha\le\alpha_*$; Simon's bounds on his function $R$ and the earlier version \cite{Simon10} give $0.6884<\alpha_*<3/4$ (Section~\ref{sec:ICproof}).
+
+\begin{corollary}\label{cor:phase}
+Property (SD) holds for the absolute standard stable law $|S_\alpha(1,\beta,0)|$ in each of the following cases:
+\begin{enumerate}[label=(\roman*)]
+\item $0<\alpha<1$ and $|\beta|\le\tan(\pi\alpha/6)/\tan(\pi\alpha/2)$; in particular $\beta=0$ for every $\alpha<1$;
+\item $0<\alpha\le\alpha_*$ and every $\beta$; in particular every $\alpha\le0.6884$;
+\item $|\beta|=1$ and every $0<\alpha<1$.
+\end{enumerate}
+For every fixed $0<|\beta|<1$, (SD) fails for all $\alpha$ in a left neighbourhood of $1$.
+\end{corollary}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.82\linewidth]{figures/phase-picture.pdf}
+\caption{What is proved about the conjectured order (SD) for absolute standard stable laws. Shaded regions and the line $|\beta|=1$: (SD) holds (Corollary~\ref{cor:phase}). The darker region is the explicit inverted-concavity region of angle at most $\pi/6$; the true inverted-concavity region is at least this large. The pale band contains the unknown threshold $\alpha_*$. Dots: certified crossings (Section~\ref{sec:finite}). For each fixed $0<|\beta|<1$, (SD) fails for $\alpha$ close enough to one (Corollary~\ref{cor:cross}). The white region is open.}
+\label{fig:phase}
+\end{figure}
+
+Thus the conjecture is true in a large part of the $(\alpha,\beta)$ plane, false in a neighbourhood of $\alpha=1$ for every interior skewness, and open in between. Corollary~\ref{cor:phase}(i)--(ii) also partly answers the question of Chen et al.\ \cite[Section~5]{chen} whether absolute and positive stable laws are inverted concave: positive stable laws are inverted concave exactly for $\alpha\le\alpha_*$ (Simon), so $\Phi(\alpha)=\pi/2$ exactly when $\alpha\le\alpha_*$, and absolute stable laws are inverted concave exactly in the region $\phi\le\Phi(\alpha)$ of Theorem~\ref{thm:IC}, whose boundary is known only through the bounds and the limit stated there.
+
+\section{Proof of Theorem~\ref{thm:limits}: one large jump}\label{sec:jump}
+This section proves the tail limits. The law and the thresholds both move with $\alpha$, so we rescale by $m$, split each coordinate into small and large jumps, and show that exactly one large jump accounts for both events.
+
+\paragraph{Jump intensity.}
+Let $Y=X/m$, $c_\alpha=\alpha/[2\Gamma(1-\alpha)\cos(\pi\alpha/2)]$ and $q_\alpha=c_\alpha m^{-\alpha}$. The variable $Y$ is a pure-jump infinitely divisible variable with no drift and Lévy density
+\[
+ \nu_\alpha(z)=q_\alpha (1+s\sgn z)|z|^{-1-\alpha},\qquad z\ne0 .
+\]
+Indeed, integrating $e^{itz}-1$ against this density and using $\int_0^\infty(1-e^{-\lambda y})y^{-1-\alpha}\dd y=\Gamma(1-\alpha)\lambda^\alpha/\alpha$ (first for $\Re\lambda>0$, then by continuity) gives \eqref{eq:s1} at $t/m$. Since $\alpha<1$ the jumps are summable without compensation. As $\alpha\uparrow1$, $c_\alpha\to1/\pi$, $q_\alpha\to0$, $m(1-\alpha)\to2s/\pi$ and $m^{1-\alpha}\to1$.
+
+\paragraph{Small and large jumps.}
+Fix $0<h<1$. Write $Y_i=S_i+L_i$, where $S_i$ is the sum of the jumps of size at most $h$ and $L_i$ the sum of the larger jumps; $S=(S_i)$ and $L=(L_i)$ are independent. Each $S_i$ has mean and variance
+\[
+ b_{\alpha,h}=\frac{2s q_\alpha h^{1-\alpha}}{1-\alpha},
+ \qquad v_{\alpha,h}=\frac{2q_\alpha h^{2-\alpha}}{2-\alpha}.
+\]
+For fixed $h$, $b_{\alpha,h}\to1$ by the limits above. The total number $N$ of large jumps over the $n$ coordinates is Poisson with mean $\lambda_{\alpha,h}=2nq_\alpha h^{-\alpha}/\alpha$, so $\Pp(N\ge2)\le\lambda_{\alpha,h}^2=O_h(q_\alpha^2)$.
+
+\paragraph{Bracketing.}
+Write $G_w(y)=\sum_iw_i|y_i|$, so $T_w=mG_w(Y)$. Since the weights sum to one, $|G_w(y)-G_w(y')|\le\max_i|y_i-y_i'|$. Let $A$ be one of the events $\{G_w\le1-u\}$ or $\{G_w>1+u\}$, and for $0<\delta<u/2$ let $A^{+}_\delta$ and $A^{-}_\delta$ be the same event with its threshold moved by $\delta$ to enlarge, respectively shrink, it (for example $A^\pm_\delta=\{G_w\le1-u\pm\delta\}$ in the lower case). Let $\one=(1,\dots,1)$ and $B=\{\max_i|S_i-1|\le\delta\}$. On $B$, $\one+L\in A^-_\delta$ implies $Y\in A$, and $Y\in A$ implies $\one+L\in A^+_\delta$. Hence
+\begin{equation}
+ \Pp(\one+L\in A^-_\delta)-\Pp(B^c)\ \le\ \Pp(Y\in A)\ \le\ \Pp(\one+L\in A^+_\delta)+\Pp(B^c). \label{eq:bracket}
+\end{equation}
+Once $|b_{\alpha,h}-1|\le\delta/2$, which holds for all $\alpha$ close enough to one, Chebyshev's inequality and a union bound give $\Pp(B^c)\le\sum_i\Pp(|S_i-b_{\alpha,h}|>\delta/2)\le4nv_{\alpha,h}/\delta^2$, so
+\[
+ \limsup_{\alpha\uparrow1}q_\alpha^{-1}\Pp(B^c)\le\frac{8nh}{\delta^2}.
+\]
+Next decompose $\Pp(\one+L\in A^\pm_\delta)$ by the value of $N$. If $N=0$ then $L=0$, and $\one\notin A^\pm_\delta$ because $G_w(\one)=1$ and $\delta<u/2$. If $N=1$, the single jump has size $z$ in some coordinate $i$, so
+\[
+ \Pp(\one+L\in A^\pm_\delta,\,N=1)=e^{-\lambda_{\alpha,h}}\sum_{i=1}^n\int_{|z|>h}\one\{\one+ze_i\in A^\pm_\delta\}\,\nu_\alpha(z)\,\dd z,
+\]
+where $e_i$ is the $i$th unit vector. The case $N\ge2$ contributes at most $O_h(q_\alpha^2)$. Dividing \eqref{eq:bracket} by $q_\alpha$ and letting $\alpha\uparrow1$ with $h,\delta$ fixed, dominated convergence (with dominating function $h^{-2}$ on $h<|z|<1$ and $|z|^{-3/2}$ on $|z|\ge1$, valid once $\alpha\ge1/2$) gives
+\[
+ I^-(\delta)-\frac{8nh}{\delta^2}\le\liminf_{\alpha\uparrow1}\frac{\Pp(Y\in A)}{q_\alpha}\le\limsup_{\alpha\uparrow1}\frac{\Pp(Y\in A)}{q_\alpha}\le I^+(\delta)+\frac{8nh}{\delta^2},
+\]
+with $I^\pm(\delta)=\sum_i\int\one\{\one+ze_i\in A^\pm_\delta\}(1+s\sgn z)z^{-2}\,\dd z$. Here the restriction $|z|>h$ has been dropped: on the axis through $\one$ in direction $e_i$, $G_w(\one+ze_i)=1-w_i+w_i|1+z|$, so both events require $|z|\ge(u-\delta)/w_i>u/2$, and we take $h<u/2$. Letting $h\downarrow0$ and then $\delta\downarrow0$, and noting that $I^\pm(\delta)\to I(0)$ because the one-axis sets are finite unions of intervals whose endpoints move continuously with $\delta$, gives $q_\alpha^{-1}\Pp(Y\in A)\to I(0)$. Finally $\pi m^\alpha=\pi c_\alpha/q_\alpha$ and $\pi c_\alpha\to1$.
+
+\paragraph{The one-axis integrals.}
+For the lower event, $1-w_i+w_i|1+z|\le1-u$ means $|1+z|\le1-u/w_i$. This is the interval $[-2+u/w_i,\,-u/w_i]$ when $w_i>u$, a point when $w_i=u$ and empty when $w_i<u$. These $z$ are negative, with weight $1-s$, and
+\[
+ \int_{u/w_i}^{2-u/w_i}z^{-2}\,\dd z=\frac{w_i}{u}-\frac{w_i}{2w_i-u}.
+\]
+For the upper event, $|1+z|>1+u/w_i$ means $z>u/w_i$ (weight $1+s$, integral $w_i/u$, summing to $1/u$) or $z<-2-u/w_i$ (weight $1-s$, integral $w_i/(2w_i+u)$). This gives \eqref{eq:lower} and \eqref{eq:upper} and proves Theorem~\ref{thm:limits}. \qed
+
+\begin{remark}[Slow convergence]\label{rem:rate}
+The proof controls the small jumps only through their mean $b_{\alpha,h}\to1$ and a variance bound; the centring error is not small at moderate $m$. Floating-point Fourier quadrature (Section~\ref{sec:finite}) for $s=0.3$, $a=(1/2,1/2)$, $b=(1/4,3/4)$ and $u=1/5$ gives the normalised gaps of Table~\ref{tab:rate}. The lower gap approaches its limit from below and the upper gap from above, slowly. The limits should therefore not be read as finite-$\alpha$ estimates.
+\end{remark}
+
+\begin{table}[htb]
+\centering
+\caption{Normalised gaps $\pi m^\alpha[F_a-F_b]$ at $m(1-u)$ and $\pi m^\alpha[F_b-F_a]$ at $m(1+u)$ (floating-point quadrature, not certified) and their limits $(1-s)\cdot25/156$ and $(1-s)\cdot25/714$ from Theorem~\ref{thm:limits}; $s=0.3$, $u=1/5$, $a=(1/2,1/2)$, $b=(1/4,3/4)$.}
+\label{tab:rate}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $\alpha=0.99$ & $\alpha=0.995$ & $\alpha=0.998$ & limit\\
+\midrule
+lower gap & 0.036 & 0.075 & 0.099 & 0.1122\\
+upper gap & 0.072 & 0.050 & 0.034 & 0.0245\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proofs of the crossing results}\label{sec:crossproofs}
+This section derives Corollary~\ref{cor:cross} and Proposition~\ref{prop:many} from Theorem~\ref{thm:limits}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:cross}]
+\emph{Middle and upper tails.} Every entry of $a$ and $b$ lies in $(u,1]$. On this interval $f(w)=w/u-w/(2w-u)$ has $f''(w)=-4u/(2w-u)^3<0$, and on $(0,1]$ the function $g(w)=w/(2w+u)$ has $g''(w)=-4u/(2w+u)^3<0$. By Karamata's inequality for strictly concave functions, $a\prec_*b$ gives $\sum_if(a_i)>\sum_if(b_i)$ and $\sum_ig(a_i)>\sum_ig(b_i)$. (The restriction $u<\min_i\min(a_i,b_i)$ matters: extended by zero below $u$, the lower-tail kernel has a convex kink at $w=u$.) Since $1-s>0$, Theorem~\ref{thm:limits} gives $F_a(m(1-u))>F_b(m(1-u))$ and $1-F_a(m(1+u))>1-F_b(m(1+u))$ for all $\alpha$ close enough to one.
+
+\emph{Near zero.} Fix $\alpha<1$. Fourier inversion of \eqref{eq:s1} gives a continuous density of $|X|$ on $[0,\infty)$ whose value $p_0$ at $0$ is
+\[
+\begin{aligned}
+ p_0&=\frac{2}{\pi}\int_0^\infty e^{-t^\alpha}\cos(m t^\alpha)\,\dd t
+ =\frac{2\Gamma(1+1/\alpha)}{\pi}\,\Re\big[(1-im)^{-1/\alpha}\big]\\
+ &=\frac{2\Gamma(1+1/\alpha)}{\pi}\,\frac{\cos(\arctan(m)/\alpha)}{(1+m^2)^{1/(2\alpha)}}>0,
+\end{aligned}
+\]
+because $\arctan m<\pi\alpha/2$ when $s<1$. The joint density of $(|X_1|,\dots,|X_n|)$ therefore tends to $p_0^n$ uniformly on the simplex $\{y_i\ge0,\ \sum_iw_iy_i\le x\}$ as $x\downarrow0$, whose volume is $x^n/(n!\prod_iw_i)$. Hence $F_w(x)\sim p_0^nx^n/(n!\prod_iw_i)$. Strict Schur-concavity of $\sum_i\log w_i$ gives $\prod_ia_i>\prod_ib_i$, so $F_a(x)<F_b(x)$ for small $x$.
+
+Since $F_a-F_b$ is continuous with signs $-,+,-$ at three increasing points, it has at least two zeros. The sign $+$ at $m(1-u)$ contradicts \eqref{eq:conj}, and the sign $-$ at $m(1+u)$ rules out the reverse order.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:many}]
+Put $W_j=8^{j-1}$ for $1\le j\le J$ and $M=2\sum_jW_j$. The vector $a$ consists of the pairs $(W_j,W_j)$ and $b$ of the pairs $(W_j/2,3W_j/2)$, all divided by $M$. Averaging the two entries of each pair of $b$ gives $a$, so $a\prec_*b$.
+
+Apply \eqref{eq:lower} at offsets $u=t/M$. The kernel is invariant under common scaling of $w$ and $u$, so a block of size $W$ contributes the difference $D(t/W)$ between the balanced and uneven limiting sums, where, for $0<z<1/2$,
+\[
+ D(z)=\frac{1}{2(1-z)}+\frac{3}{2(3-z)}-\frac{2}{2-z}
+     =\frac{z}{(1-z)(2-z)(3-z)} .
+\]
+Thus $0<D(z)\le z$ on $(0,1/3]$. Both contributions vanish for $z\ge3/2$, and at $z=5/4$ only the weight $3W/2$ contributes, so $D(5/4)=-(6/5-6/7)=-12/35$.
+
+At $t=W_j/3$ every smaller block has $z\ge8/3$ and vanishes, and every remaining block contributes positively. At $t=5W_j/4$ the smaller blocks again vanish, block $j$ contributes $-12/35$, and the larger blocks contribute at most $(5/4)\sum_{k\ge1}8^{-k}=5/28<12/35$. The $2J$ offsets satisfy $W_1/3<5W_1/4<W_2/3<\dots<5W_J/4<M$, so all lie in $(0,1)$ after division by $M$, and their limiting signs alternate. Since there are finitely many offsets, Theorem~\ref{thm:limits} gives all these strict signs simultaneously for $\alpha$ close to one. In increasing order of the thresholds $m(1-u)$, the signs of $F_a-F_b$ run $-,+,\dots,-,+$. At an upper threshold $m(1+u)$ with small $u$, $F_a-F_b<0$ by Corollary~\ref{cor:cross}. These $2J+1$ alternating signs force at least $2J$ zeros of the continuous function $F_a-F_b$.
+\end{proof}
+
+The exact rational identities used here, and the alternation for $J\le12$, are rechecked in \texttt{code/check\_crossing\_blocks.py}.
+
+\section{Inverted concavity}\label{sec:ICproof}
+This section proves Theorem~\ref{thm:IC} and Corollary~\ref{cor:phase}. The tools are a product representation of stable laws, an explicit calculation for shifted Cauchy laws, and two monotonicity arguments.
+
+\paragraph{Closure properties.}
+For a continuous positive variable $V$, $V\in\IC$ means that the distribution function of $1/V$ is concave on $(0,\infty)$. If $R>0$ is independent of $V$ then $\Pp(1/(RV)\le x)=\E[F_{1/V}(Rx)]$, a mixture of concave functions, so $V\in\IC$ implies $RV\in\IC$. If $V_k\in\IC$ converge in distribution to a continuous positive $V$, the distribution functions of $1/V_k$ converge pointwise to that of $1/V$, so $V\in\IC$.
+
+\paragraph{Product representation.}
+Let $C$ be a standard Cauchy variable independent of $Z_\alpha$. Then
+\begin{equation}
+ X_{\alpha,\phi}\stackrel d= Z_\alpha(\sin\phi+\cos\phi\ C), \label{eq:prod}
+\end{equation}
+which is the ``decoupling'' identity for strictly stable laws with $\alpha\le1$ in Devroye and James \cite{DJ}. Directly: conditioning on $Z_\alpha$, the characteristic function of the right side is $\E\exp\{-Z_\alpha(|t|\cos\phi-it\sin\phi)\}=\exp\{-|t|^\alpha e^{-i\alpha\phi\sgn t}\}$, using $\E e^{-\lambda Z_\alpha}=e^{-\lambda^\alpha}$ for $\Re\lambda\ge0$. Hence $|X_{\alpha,\phi}|\stackrel d=Z_\alpha L_\phi$ with $L_\phi=|\sin\phi+\cos\phi\ C|$, and \eqref{eq:angle} follows from $e^{-i\alpha\phi\sgn t}=\cos(\alpha\phi)[1-i\sgn(t)\tan(\alpha\phi)]$.
+
+\paragraph{The shifted Cauchy calculation.}
+Let $D_d=|C+d|$ with $d\ge0$. Since $1/(C+d)$ is Cauchy with location $d/(1+d^2)$ and scale $1/(1+d^2)$, $1/D_d$ has the law of $D_d/(1+d^2)$; so $1/D_d$ has a nonincreasing density exactly when $D_d$ does. The density of $D_d$ is
+\[
+ \frac{2}{\pi}\,\frac{1+d^2+x^2}{(1+d^2+x^2)^2-4d^2x^2},\qquad x>0,
+\]
+and the sign of its derivative with respect to $x^2$ is the sign of $4d^2(1+d^2)-(1+d^2+x^2)^2$. This is nonpositive for all $x>0$ exactly when $(1+d^2)^2\ge4d^2(1+d^2)$, that is, $d^2\le1/3$. Since $L_\phi=\cos\phi\,D_{\tan\phi}$, $L_\phi\in\IC$ exactly when $\phi\le\pi/6$, and then $|X_{\alpha,\phi}|=Z_\alpha L_\phi\in\IC$ for every $\alpha$ by the closure under scaling.
+
+\paragraph{Monotonicity in the angle.}
+We show $L_{\phi_1}\stackrel d=\varrho L_{\phi_2}$ with $\varrho>0$ independent of $L_{\phi_2}$ whenever $0\le\phi_1<\phi_2\le\pi/2$. Start a planar Brownian motion at $z_0=\sin\phi_1+i\cos\phi_1$. By the Poisson kernel of the upper half-plane, its first hitting point of the real line has the law of $\sin\phi_1+\cos\phi_1\,C$, so its absolute value has the law of $L_{\phi_1}$. The point $z_0$ lies in the wedge $\{|\arg z-\pi/2|<\phi_2\}$, which is contained in the upper half-plane, so the motion first hits one of the two boundary rays of the wedge, at a point $\varrho(\pm\sin\phi_2+i\cos\phi_2)$ (the vertex is hit with probability zero). By the strong Markov property and the same Poisson kernel, conditionally on this point the absolute value of the eventual real hitting point has the law of $\varrho|\pm\sin\phi_2+\cos\phi_2\,C|\stackrel d=\varrho L_{\phi_2}$, using the symmetry of $C$. For $\phi_2=\pi/2$ the wedge is the half-plane and $L_{\pi/2}=1$. Hence $L_{\phi_2}\in\IC$ implies $L_{\phi_1}\in\IC$, and multiplying by an independent $Z_\alpha$ gives the same for $|X_{\alpha,\phi}|$.
+
+\paragraph{Monotonicity in the index.}
+If $0<\alpha<\gamma<1$ then $X_{\alpha,\phi}\stackrel d=Z_{\alpha/\gamma}^{1/\gamma}X_{\gamma,\phi}$ with independent factors: conditioning on $Z_{\alpha/\gamma}$, the characteristic function is $\E\exp\{-Z_{\alpha/\gamma}|t|^\gamma e^{-i\gamma\phi\sgn t}\}=\exp\{-|t|^\alpha e^{-i\alpha\phi\sgn t}\}$, valid because $\gamma\phi\le\pi/2$. So inverted concavity at $(\gamma,\phi)$ implies it at $(\alpha,\phi)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:IC}]
+For fixed $\alpha$, the set of $\phi\in[0,\pi/2]$ with $|X_{\alpha,\phi}|\in\IC$ contains $[0,\pi/6]$, is an initial segment by monotonicity in the angle, and is closed by weak continuity of $\phi\mapsto X_{\alpha,\phi}$ and the closure property. So it equals $[0,\Phi(\alpha)]$ with $\Phi(\alpha)\ge\pi/6$, and $\Phi$ is nonincreasing by monotonicity in the index. Suppose $\lim_{\alpha\uparrow1}\Phi(\alpha)>\pi/6$ and pick $\phi$ strictly between. Then $Z_\alpha L_\phi\in\IC$ for all $\alpha<1$. As $\alpha\uparrow1$, $Z_\alpha\to1$ in distribution (its Laplace transform tends to $e^{-\lambda}$), so $Z_\alpha L_\phi\to L_\phi$ in distribution and $L_\phi\in\IC$, contradicting $\phi>\pi/6$. This proves \eqref{eq:philim}; the asymptotic for $s_\IC$ follows from \eqref{eq:angle} and $\tan(\pi\alpha/2)\sim2/[\pi(1-\alpha)]$.
+\end{proof}
+
+\paragraph{Simon's threshold.}
+Simon \cite[Theorem, part (c)]{Simon} shows that for $r<-\alpha$ there is a homeomorphism $R:[1/2,1)\to[1/2,\infty)$ such that $Z_\alpha^r$ has a monotone density exactly when $\alpha\le1/2$ or $r\le-R(\alpha)$, with $1/(4(1-\alpha))\le R(\alpha)\le\alpha/\sin^2(\pi\alpha)$. At $r=-1$ the density of $1/Z_\alpha$ is unbounded at $0$, so ``monotone'' means nonincreasing, and $Z_\alpha\in\IC$ exactly when $R(\alpha)\le1$, that is, $\alpha\le\alpha_*:=R^{-1}(1)$. The lower bound on $R$ gives $\alpha_*\le3/4$, and the earlier version of the same paper \cite{Simon10} states that the threshold lies in the open interval $(2/3,3/4)$. Since $\alpha\mapsto\alpha/\sin^2(\pi\alpha)$ is increasing on $[1/2,1)$, the upper bound on $R$ gives $R(\alpha)\le1$, hence $\alpha\le\alpha_*$, for every $\alpha$ up to the root $0.68848\ldots$ of $\alpha=\sin^2(\pi\alpha)$. Thus $0.6884<\alpha_*<3/4$. The characterisation of $\alpha_*$ is Simon's; what is added here is its consequence for absolute stable laws.
+
+\begin{proof}[Proof of Corollary~\ref{cor:phase}]
+(i) The condition is $\phi\le\pi/6$ by \eqref{eq:angle}, so $|X|\in\IC$ by Theorem~\ref{thm:IC}; (SD) follows from \cite[Theorem~1]{chen}. (ii) For $\alpha\le\alpha_*$, $Z_\alpha\in\IC$, so $|X_{\alpha,\phi}|=Z_\alpha L_\phi\in\IC$ for every $\phi$ by closure under independent positive scaling ($L_\phi>0$ almost surely), and (SD) follows as before. For $\alpha>\alpha_*$ the endpoint $\phi=\pi/2$ is $Z_\alpha$ itself, which is not inverted concave, so this route cannot give all $\beta$. (iii) is Proposition~\ref{prop:single}. The final statement is Corollary~\ref{cor:cross}.
+\end{proof}
+
+\section{Finite-index certificates and numerical diagnostics}\label{sec:finite}
+This section shows that the reversal is visible at concrete indices, using deterministic enclosures that prove strict inequalities, and reports floating-point diagnostics that indicate where the reversal begins. The proofs above do not depend on any computation.
+
+\paragraph{Certified reversals.}
+The enclosures compute the distribution functions from the Chambers--Mallows--Stuck representation recalled in \cite[Appendix~B]{chen}: with $U$ uniform on $(-\pi/2,\pi/2)$ and $E$ standard exponential, independent, $X=g(U)E^{-(1-\alpha)/\alpha}$ with
+\[
+ g(U)=(1+m^2)^{1/(2\alpha)}\sin\theta\,(\cos U)^{-1/\alpha}\cos(U-\theta)^{(1-\alpha)/\alpha},\qquad \theta=\alpha U+\arctan m.
+\]
+The angular factor $g$ is strictly increasing: with $A=\tan U$ and $B=\tan(U-\theta)$, one has $\alpha g'/g=[\alpha^2+(A-(1-\alpha)B)^2]/(A-B)$ where $\sin\theta\ne0$, and $A-B=\sin\theta/[\cos U\cos(U-\theta)]$. The square $(U,e^{-E})$ is cut into rectangles of exactly known rational mass. On each rectangle, bounds on $|X|$ are computed in interval arithmetic and rounded outwards to a grid of size $10^{-3}$; a sentinel cell collects every value that cannot be bounded by $110$, which exceeds every threshold divided by the smallest weight. Counting pairs of cells then gives rigorous integer lower and upper bounds for $F_w(x)$. Two programs with independent enclosure methods are supplied: \texttt{finite\_witness.py} bounds $|g|$ by its endpoint values (45-digit mpmath intervals), and \texttt{mpfi\_check.cpp} encloses the whole formula on each closed angular cell with 160-bit MPFI arithmetic, without using the monotonicity of $g$, at twice the angular resolution. The full derivation and rounding conventions are in \texttt{certificate.md}.
+
+\begin{table}[htb]
+\centering
+\caption{Certified enclosures of $F_w(x)$ (angular-endpoint method; the whole-cell MPFI method gives slightly wider, also separated, intervals). Each pair of intervals at a threshold is disjoint; ``sign is the certified sign of $F_a-F_b$.}
+\label{tab:cert}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+case & $x$ & balanced $F_a(x)$ & uneven $F_b(x)$ & sign\\
+\midrule
+$\alpha=0.99$, $\beta=0.3$ & 15.5 & $[0.0426792,\,0.0428335]$ & $[0.0422980,\,0.0424276]$ & $+$\\
+$a=(\frac35,\frac25)$, $b=(\frac45,\frac15)$ & 21 & $[0.7763996,\,0.7768251]$ & $[0.7799086,\,0.7803410]$ & $-$\\
+\midrule
+$\alpha=0.98$, $\beta=0.6$ & 14.75 & $[0.0172434,\,0.0173227]$ & $[0.0170815,\,0.0171486]$ & $+$\\
+$a=(\frac12,\frac12)$, $b=(\frac14,\frac34)$ & 19 & $[0.3075558,\,0.3086885]$ & $[0.3225224,\,0.3236289]$ & $-$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In both examples $F_a(x)/F_b(x)\to\prod_ib_i/\prod_ia_i<1$ as $x\downarrow0$ (the ratio is $2/3$ and $3/4$ respectively), by the near-zero argument of Corollary~\ref{cor:cross}, which holds at every fixed $\alpha<1$. Hence in each example $F_a-F_b$ is negative near zero, positive at the lower threshold and negative at the upper one, and has at least two zeros. The first example uses the allocations $(2,3)$ and $(1,4)$ of the simulations in \cite[Section~4]{chen}, with the index raised from $0.9$ to $0.99$. At the lower threshold the certified gap (angular-endpoint method) is at least $0.00025$ in the first example and $0.00009$ in the second: these are small effects. Figure~\ref{fig:intervals} shows certified differences on a grid of thresholds in the first example.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.97\linewidth]{figures/crossing-intervals.pdf}
+\caption{Certified enclosures of $F_{(3/5,2/5)}(x)-F_{(4/5,1/5)}(x)$ for $\alpha=0.99$, $\beta=0.3$ (angular-endpoint method). Each segment encloses the difference at one threshold; green segments lie above zero and certify the reversal of the conjectured order. Opposite signs at $14.75$ and $15.25$, and again at $16$ and $16.75$, bracket two crossings.}
+\label{fig:intervals}
+\end{figure}
+
+\paragraph{Where the reversal begins (not certified).}
+To indicate how close to one $\alpha$ must be, \texttt{onset\_scan.py} computes $F_a-F_b$ by floating-point Fourier quadrature on $105$ thresholds in $[0.3m,1.6m]$. Table~\ref{tab:onset} reports whether a positive difference (a reversal) appears. For Chen et al.'s allocations at $\beta=0.3$ no reversal is seen up to $\alpha=0.985$, and one is seen at $\alpha=0.99$; for $a=(1/2,1/2)$, $b=(1/4,3/4)$ at $\beta=0.6$ and $0.9$ a reversal first appears between $\alpha=0.97$ and $0.98$. These scans are consistent with the simulations of \cite{chen} at $\alpha=0.9$, which showed no reversal.
+
+\begin{table}[htb]
+\centering
+\caption{Floating-point scans (not certified): is $F_a(x)>F_b(x)+10^{-5}$ for some threshold $x\in[0.3m,1.6m]$? The entry $\alpha=0.97$, $\beta=0.9$ is borderline: its largest difference is $-8\times10^{-6}$, within quadrature accuracy.}
+\label{tab:onset}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$\beta$ & $a$ & $b$ & reversal seen & no reversal seen\\
+\midrule
+0.3 & $(0.6,0.4)$ & $(0.8,0.2)$ & $\alpha=0.99$, $x\approx15.0$--$16.2$ & $\alpha=0.9,\ 0.95,\ 0.98,\ 0.985$\\
+0.6 & $(0.5,0.5)$ & $(0.25,0.75)$ & $\alpha=0.98$, $x\approx14.3$--$15.8$ & $\alpha=0.9,\ 0.97$\\
+0.9 & $(0.5,0.5)$ & $(0.25,0.75)$ & $\alpha=0.98$, $x\approx21.1$--$24.0$ & $\alpha=0.9,\ 0.97$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope and open questions}\label{sec:scope}
+This section states what the results do not cover.
+
+\begin{itemize}
+\item \emph{Index one.} The conjecture of \cite{chen} covers $\alpha\le1$. At $\alpha=1$ the standard law with $\beta\ne0$ has a logarithmic characteristic exponent and no diverging location $m$, so Theorem~\ref{thm:limits} says nothing there. A heuristic expansion of the tails suggests that $|X|$ is not inverted concave at $\alpha=1$ when $\beta\ne0$; whether (SD) nevertheless holds there is open.
+\item \emph{The exact region.} Between the proven-true regions of Corollary~\ref{cor:phase} and the neighbourhood of $\alpha=1$ in which (SD) fails, the answer is unknown (Figure~\ref{fig:phase}). Inverted concavity is far from necessary here: at $\alpha=0.99$ it is proved only for $|\beta|\le\tan(0.99\pi/6)/\tan(0.99\pi/2)\approx0.009$, while the scans of Table~\ref{tab:onset} see no reversal at $\beta=0.3$ for $\alpha\le0.985$. A quantitative version of Theorem~\ref{thm:limits} with an explicit second-order term would turn ``sufficiently close to one'' into an explicit range.
+\item \emph{The value of $\alpha_*$} is known only to lie in $(0.6884,\,0.75)$.
+\item \emph{Two risks.} Proposition~\ref{prop:many} needs $2J$ risks for $2J$ crossings. Whether two risks can produce more than two crossings is open.
+\item \emph{Centring.} The mechanism uses the location-zero convention \eqref{eq:s1}, under which the bulk of $|X|$ sits near $m\to\infty$. Folding a centred variable such as $|X-m|$ is a different question.
+\end{itemize}
+
+\section*{AI-use statement and materials}
+This manuscript was prepared with substantial assistance from AI systems (ChatGPT and Claude), which produced the proofs, code and text under human direction; it has received internal AI-assisted review and computational checks only, not independent peer review. The supplementary code reproduces every computation: \texttt{check\_crossing\_blocks.py} (exact rational identities), \texttt{finite\_witness.py} and \texttt{mpfi\_check.cpp} (certified enclosures, Table~\ref{tab:cert}), \texttt{crossing\_figure.py} (Figure~\ref{fig:intervals}), \texttt{phase\_figure.py} (Figure~\ref{fig:phase}) and \texttt{onset\_scan.py} (Tables~\ref{tab:rate} and~\ref{tab:onset}).
+
+\begin{thebibliography}{9}
+\bibitem{chen} Y. Chen, T. Hu, V. Shneer and Z. Zou (2026).
+Stochastic dominance for linear combinations of infinite-mean risks.
+\emph{Journal of Applied Probability}, 1--18.
+\href{https://doi.org/10.1017/jpr.2026.10138}{doi:10.1017/jpr.2026.10138}.
+\bibitem{pareto} Y. Chen, T. Hu, R. Wang and Z. Zou (2025).
+Diversification for infinite-mean Pareto models without risk aversion.
+\emph{European Journal of Operational Research}, 323(1), 341--350.
+\href{https://doi.org/10.1016/j.ejor.2025.01.039}{doi:10.1016/j.ejor.2025.01.039}.
+\bibitem{astin} Y. Chen and S. Shneer (2026).
+Risk aggregation and stochastic dominance for a class of heavy-tailed distributions.
+\emph{ASTIN Bulletin}, 56(1), 206--219.
+\href{https://doi.org/10.1017/asb.2025.10053}{doi:10.1017/asb.2025.10053}.
+\bibitem{DJ} L. Devroye and L. James (2014). On simulation and properties of the stable law.
+\emph{Statistical Methods \& Applications}, 23(3), 307--343.
+\href{https://doi.org/10.1007/s10260-014-0260-0}{doi:10.1007/s10260-014-0260-0}.
+\bibitem{ibragimov} R. Ibragimov (2009). Portfolio diversification and value at risk under thick-tailedness.
+\emph{Quantitative Finance}, 9(5), 565--580.
+\href{https://doi.org/10.1080/14697680802629384}{doi:10.1080/14697680802629384}.
+\bibitem{Simon} T. Simon (2012). On the unimodality of power transformations of positive stable densities.
+\emph{Mathematische Nachrichten}, 285(4), 497--506.
+\href{https://doi.org/10.1002/mana.201000062}{doi:10.1002/mana.201000062}.
+\bibitem{Simon10} T. Simon (2010). On the unimodality of inverse positive stable laws. Earlier version of \cite{Simon},
+\href{https://arxiv.org/abs/1002.3813v1}{arXiv:1002.3813v1}.
+\end{thebibliography}
+\end{document}

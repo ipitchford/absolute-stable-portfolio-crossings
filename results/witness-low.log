@@ -1,0 +1,6 @@
+case=low alpha=49/50 beta=3/5 angles=65536 exp_bins=1024 denominator=1208925819614629174706176
+t=59/4 weights=1:1 (balanced) CDF x 10^7 in [172434, 173227]
+t=59/4 weights=1:3 (uneven) CDF x 10^7 in [170815, 171486]
+t=19 weights=1:1 (balanced) CDF x 10^7 in [3075558, 3086885]
+t=19 weights=1:3 (uneven) CDF x 10^7 in [3225224, 3236289]
+Certified: F_balanced > F_uneven at the lower threshold and F_balanced < F_uneven at the upper one.
